@@ -1,0 +1,24 @@
+name: Brew Tap CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Homebrew
+        uses: Homebrew/actions/setup-homebrew@master
+
+      - name: Tap local repo and install h-lang
+        run: |
+          mkdir -p "$(brew --repository)/Library/Taps/buntatoes"
+          ln -s "$PWD" "$(brew --repository)/Library/Taps/buntatoes/homebrew-tap"
+          brew trust buntatoes/tap
+          brew audit --formula buntatoes/tap/h-lang || true
+          brew install --verbose --build-from-source buntatoes/tap/h-lang
+          brew test --verbose buntatoes/tap/h-lang
