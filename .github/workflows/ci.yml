@@ -12,9 +12,11 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Set up Homebrew
-        uses: Homebrew/actions/setup-homebrew@master
+        uses: Homebrew/actions/setup-homebrew@main
 
       - name: Tap local repo and install h-lang
+        env:
+          NONINTERACTIVE: "1"
         run: |
           mkdir -p "$(brew --repository)/Library/Taps/buntatoes"
           ln -s "$PWD" "$(brew --repository)/Library/Taps/buntatoes/homebrew-tap"
