@@ -11,4 +11,5 @@ All notable changes to `homebrew-tap` are documented in this file.
 - GitHub Actions workflow (`.github/workflows/ci.yml`) to verify `brew install --build-from-source` and `brew test` on Linux.
 
 ### Changed
+- Updated `Formula/shade.rb` to `v0.1.1`.
 - Updated `Formula/h-lang.rb` from `v0.3.2` to `v0.4.2` and removed the Linux-only restriction so H installs on both macOS and Linux via Homebrew.

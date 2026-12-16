@@ -1,8 +1,8 @@
 class Shade < Formula
   desc "Fast native terminal emulator written in H"
   homepage "https://github.com/buntatoes/shade"
-  url "https://github.com/buntatoes/shade/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "f51e4ab8228dd86dd79e43eb1084aff0beb195ef601d4eccc0061d0403b0a81e"
+  url "https://github.com/buntatoes/shade/archive/refs/tags/v0.1.1.tar.gz"
+  sha256 "6154e0a4a3931a77e8d640b1139f87055a6407baf1608a5603bf25cb4cd9198d"
   license "PolyForm-Noncommercial-1.0.0"
   head "https://github.com/buntatoes/shade.git", branch: "main"
 
