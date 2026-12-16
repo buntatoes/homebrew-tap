@@ -4,6 +4,9 @@
 
 Homebrew tap for distributing **H** (`h-lang`) and companion tools on Linux.
 
+> [!NOTE]
+> **Developer's Note:** AI was used throughout development of this project.
+
 ## Usage
 
 ```bash
