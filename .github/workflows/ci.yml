@@ -2,7 +2,7 @@ name: Brew Tap CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, testing]
   pull_request:
 
 jobs:
@@ -14,7 +14,29 @@ jobs:
       - name: Set up Homebrew
         uses: Homebrew/actions/setup-homebrew@main
 
-      - name: Tap local repo and install h-lang
+      - name: Tap local repo and install h-lang and shade
+        env:
+          NONINTERACTIVE: "1"
+        run: |
+          mkdir -p "$(brew --repository)/Library/Taps/buntatoes"
+          ln -s "$PWD" "$(brew --repository)/Library/Taps/buntatoes/homebrew-tap"
+          brew trust buntatoes/tap
+          brew audit --formula buntatoes/tap/h-lang || true
+          brew install --verbose --build-from-source buntatoes/tap/h-lang
+          brew test --verbose buntatoes/tap/h-lang
+          brew audit --formula buntatoes/tap/shade || true
+          brew install --verbose --build-from-source buntatoes/tap/shade
+          brew test --verbose buntatoes/tap/shade
+
+  macos:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Homebrew
+        uses: Homebrew/actions/setup-homebrew@main
+
+      - name: Tap local repo and install h-lang on macOS
         env:
           NONINTERACTIVE: "1"
         run: |
