@@ -14,17 +14,24 @@ jobs:
       - name: Set up Homebrew
         uses: Homebrew/actions/setup-homebrew@main
 
-      - name: Tap local repo and install h-lang and shade
+      - name: Check formula syntax
+        run: ruby -c Formula/*.rb
+
+      - name: Tap local repo, audit formulas, and install h-lang and shade
         env:
           NONINTERACTIVE: "1"
         run: |
           mkdir -p "$(brew --repository)/Library/Taps/buntatoes"
           ln -s "$PWD" "$(brew --repository)/Library/Taps/buntatoes/homebrew-tap"
           brew trust buntatoes/tap
-          brew audit --formula buntatoes/tap/h-lang || true
+          brew audit --formula \
+            buntatoes/tap/h-lang \
+            buntatoes/tap/shade \
+            buntatoes/tap/cinderboot \
+            buntatoes/tap/doom-h \
+            buntatoes/tap/hbench || true
           brew install --verbose --build-from-source buntatoes/tap/h-lang
           brew test --verbose buntatoes/tap/h-lang
-          brew audit --formula buntatoes/tap/shade || true
           brew install --verbose --build-from-source buntatoes/tap/shade
           brew test --verbose buntatoes/tap/shade
 
@@ -36,13 +43,19 @@ jobs:
       - name: Set up Homebrew
         uses: Homebrew/actions/setup-homebrew@main
 
-      - name: Tap local repo and install h-lang on macOS
+      - name: Check formula syntax
+        run: ruby -c Formula/*.rb
+
+      - name: Tap local repo, audit formulas, and install h-lang on macOS
         env:
           NONINTERACTIVE: "1"
         run: |
           mkdir -p "$(brew --repository)/Library/Taps/buntatoes"
           ln -s "$PWD" "$(brew --repository)/Library/Taps/buntatoes/homebrew-tap"
           brew trust buntatoes/tap
-          brew audit --formula buntatoes/tap/h-lang || true
+          brew audit --formula \
+            buntatoes/tap/h-lang \
+            buntatoes/tap/doom-h \
+            buntatoes/tap/hbench || true
           brew install --verbose --build-from-source buntatoes/tap/h-lang
           brew test --verbose buntatoes/tap/h-lang

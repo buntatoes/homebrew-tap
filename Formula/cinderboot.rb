@@ -21,6 +21,38 @@ class Cinderboot < Formula
     (share/"polkit-1/actions").install "packaging/linux/com.buntatoes.cinderboot.policy"
   end
 
+  def post_install
+    data_home = nil
+    xdg_data_home = ENV.fetch("XDG_DATA_HOME", "#{Dir.home}/.local/share")
+    xdg_data_home = "#{Dir.home}/.local/share" if xdg_data_home.empty?
+    data_home = Pathname.new(xdg_data_home)
+    apps_dir = data_home/"applications"
+    icon_theme_dir = data_home/"icons/hicolor"
+    svg_dir = icon_theme_dir/"scalable/apps"
+    png_dir = icon_theme_dir/"256x256/apps"
+
+    apps_dir.mkpath
+    svg_dir.mkpath
+    png_dir.mkpath
+
+    exec_path = "#{opt_bin}/cinderboot"
+    desktop = (share/"applications/cinderboot.desktop").read
+    desktop = if desktop.match?(/^TryExec=/)
+      desktop.gsub(/^TryExec=.*$/) { "TryExec=#{exec_path}" }
+             .gsub(/^Exec=.*$/) { "Exec=#{exec_path}" }
+    else
+      desktop.gsub(/^Exec=.*$/) { "TryExec=#{exec_path}\nExec=#{exec_path}" }
+    end
+    (apps_dir/"cinderboot.desktop").write(desktop)
+    cp share/"icons/hicolor/scalable/apps/cinderboot.svg", svg_dir/"cinderboot.svg"
+    cp share/"icons/hicolor/256x256/apps/cinderboot.png", png_dir/"cinderboot.png"
+
+    quiet_system "update-desktop-database", apps_dir.to_s if which("update-desktop-database")
+    quiet_system "gtk-update-icon-cache", "-f", "-t", icon_theme_dir.to_s if which("gtk-update-icon-cache")
+  rescue SystemCallError, ArgumentError => e
+    opoo "Could not register Cinderboot desktop launcher#{data_home ? " in #{data_home}" : ""}: #{e.message}"
+  end
+
   test do
     assert_match "Cinderboot", shell_output("#{bin}/cinderboot --version")
   end
