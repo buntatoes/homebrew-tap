@@ -1,47 +1,46 @@
-# buntatoes/homebrew-tap
+# hlangdev/homebrew-hlang
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-Homebrew tap for distributing **H** (`h-lang`) and companion tools on Linux and macOS.
-
-> [!NOTE]
-> **Developer's Note:** AI was used throughout development of this project.
+Homebrew tap for the [H programming language](https://h-lang.dev) (`h-lang`) and companion tools on Linux and macOS.
 
 ## Usage
 
+Tap the repository and install H:
+
 ```bash
-brew tap buntatoes/tap
+brew tap hlangdev/hlang
 brew install h-lang
 ```
 
 Or install directly in one command:
 
 ```bash
-brew install buntatoes/tap/h-lang
+brew install hlangdev/hlang/h-lang
 ```
 
-To install the latest `main` branch:
+To install from the latest `main` branch instead of a tagged release:
 
 ```bash
-brew install --HEAD buntatoes/tap/h-lang
+brew install --HEAD hlangdev/hlang/h-lang
 ```
 
 ## Formulas
 
 | Formula | Platform | Description | Install |
 | --- | --- | --- | --- |
-| `h-lang` | Linux, macOS | H programming language compiler, runtime, and toolchain | `brew install buntatoes/tap/h-lang` |
-| `shade` | Linux | Fast native terminal emulator written in H | `brew install buntatoes/tap/shade` |
-| `cinderboot` | Linux | Cross-platform bootable USB creator written in H | `brew install --HEAD buntatoes/tap/cinderboot` |
-| `doom-h` | Linux, macOS | Clean-room 2.5D WAD/BSP first-person engine written in H | `brew install --HEAD buntatoes/tap/doom-h` |
-| `hbench` | Linux, macOS | Cross-language synthetic benchmark suite and Levenshtein explorer (`hlbench` & `hlbench-gui`) | `brew install --HEAD buntatoes/tap/hbench` |
+| `h-lang` | Linux, macOS | H compiler, runtime, and toolchain | `brew install hlangdev/hlang/h-lang` |
+| `hbench` | Linux, macOS | Cross-language synthetic benchmark suite (`hlbench` and `hlbench-gui`) | `brew install hlangdev/hlang/hbench` |
+| `shade` | Linux | Native terminal emulator written in H | `brew install hlangdev/hlang/shade` |
+| `cinderboot` | Linux | Bootable USB creator written in H | `brew install --HEAD hlangdev/hlang/cinderboot` |
+| `doom-h` | Linux, macOS | Clean-room WAD/BSP first-person engine written in H | `brew install --HEAD hlangdev/hlang/doom-h` |
 
-## Desktop & Application Registration
+## Desktop Integration
 
-- **Linux:** `shade`, `cinderboot`, `doom-h`, and `hbench` automatically register their `.desktop` launchers and icons into `${XDG_DATA_HOME:-$HOME/.local/share}/applications` and `icons/hicolor` during `post_install` (in addition to Homebrew's prefix `share/`). If `HOME` is not writable during installation, a warning is printed and the files remain available under `$(brew --prefix)/share`.
-- **macOS:** `doom-h` and `hbench` build `.app` bundles (`doom-h.app` and `hlbench-gui.app`) inside their Homebrew prefix and symlink them into `~/Applications` during `post_install` (with `brew info` instructions if symlink creation is blocked).
+- **Linux:** `hbench`, `shade`, `cinderboot`, and `doom-h` install `.desktop` launchers and icons into `${XDG_DATA_HOME:-$HOME/.local/share}/applications` and `icons/hicolor` during `post_install` in addition to Homebrew's `share/` directory. If the user data directory is not writable, Homebrew prints a warning and leaves the files under `$(brew --prefix)/share`.
+- **macOS:** `hbench` and `doom-h` build `.app` bundles (`hlbench-gui.app` and `doom-h.app`) inside their Homebrew prefix and link them into `~/Applications` during `post_install`.
 
 ## Notes
 
-- Linux `x86_64` and macOS (`arm64` / `x86_64`) are supported for `h-lang`, `doom-h`, and `hbench`; `shade` and `cinderboot` target Linux.
-- Building `h-lang` from source uses H's C cold-start seed (`scripts/bootstrap.sh`) with Homebrew's `llvm` and `gcc` formulas.
+- `h-lang`, `hbench`, and `doom-h` support Linux (`x86_64`) and macOS (`arm64` and `x86_64`). `shade` and `cinderboot` target Linux.
+- Building `h-lang` from source runs the C bootstrap seed (`scripts/bootstrap.sh`) using Homebrew's `llvm` and `gcc` formulas.

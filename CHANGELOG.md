@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to `homebrew-tap` are documented in this file.
+All notable changes to `homebrew-hlang` are documented in this file.
 
 ## [Unreleased]
 
@@ -16,6 +16,10 @@ All notable changes to `homebrew-tap` are documented in this file.
 - GitHub Actions workflow (`.github/workflows/ci.yml`) to verify `brew install --build-from-source` and `brew test` on Linux.
 
 ### Changed
+- Migrated tap references from `buntatoes/tap` (`buntatoes/homebrew-tap`) to `hlangdev/hlang` (`hlangdev/homebrew-hlang`) across all formulas, `.github/workflows/ci.yml`, and `README.md`, moving `h-lang`, `hbench`, and `hllibs` URLs to `github.com/hlangdev/...` while keeping `shade`, `cinderboot`, and `doom-h` pointed at `github.com/buntatoes/...`.
+- Updated `Formula/h-lang.rb` from `v0.4.2` to `v0.5.0`.
+- Updated `Formula/hbench.rb` to tagged release `v0.3.0` with `hllibs v0.5.0` and `io.github.hlangdev.hbench` macOS bundle metadata.
+- Updated `Formula/shade.rb` (`hllibs v0.4.2`) and `Formula/doom-h.rb` (`hllibs` `main`) to pull `hllibs` from `hlangdev/hllibs` and depend on `hlangdev/hlang/h-lang`.
 - Updated `Formula/shade.rb` to `v0.1.2`.
 - Updated `Formula/shade.rb` to `v0.1.1`.
 - Updated `Formula/h-lang.rb` from `v0.3.2` to `v0.4.2` and removed the Linux-only restriction so H installs on both macOS and Linux via Homebrew.

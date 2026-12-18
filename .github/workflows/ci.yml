@@ -21,19 +21,19 @@ jobs:
         env:
           NONINTERACTIVE: "1"
         run: |
-          mkdir -p "$(brew --repository)/Library/Taps/buntatoes"
-          ln -s "$PWD" "$(brew --repository)/Library/Taps/buntatoes/homebrew-tap"
-          brew trust buntatoes/tap
+          mkdir -p "$(brew --repository)/Library/Taps/hlangdev"
+          ln -s "$PWD" "$(brew --repository)/Library/Taps/hlangdev/homebrew-hlang"
+          brew trust hlangdev/hlang
           brew audit --formula \
-            buntatoes/tap/h-lang \
-            buntatoes/tap/shade \
-            buntatoes/tap/cinderboot \
-            buntatoes/tap/doom-h \
-            buntatoes/tap/hbench || true
-          brew install --verbose --build-from-source buntatoes/tap/h-lang
-          brew test --verbose buntatoes/tap/h-lang
-          brew install --verbose --build-from-source buntatoes/tap/shade
-          brew test --verbose buntatoes/tap/shade
+            hlangdev/hlang/h-lang \
+            hlangdev/hlang/shade \
+            hlangdev/hlang/cinderboot \
+            hlangdev/hlang/doom-h \
+            hlangdev/hlang/hbench || true
+          brew install --verbose --build-from-source hlangdev/hlang/h-lang
+          brew test --verbose hlangdev/hlang/h-lang
+          brew install --verbose --build-from-source hlangdev/hlang/shade
+          brew test --verbose hlangdev/hlang/shade
 
   macos:
     runs-on: macos-15
@@ -50,12 +50,12 @@ jobs:
         env:
           NONINTERACTIVE: "1"
         run: |
-          mkdir -p "$(brew --repository)/Library/Taps/buntatoes"
-          ln -s "$PWD" "$(brew --repository)/Library/Taps/buntatoes/homebrew-tap"
-          brew trust buntatoes/tap
+          mkdir -p "$(brew --repository)/Library/Taps/hlangdev"
+          ln -s "$PWD" "$(brew --repository)/Library/Taps/hlangdev/homebrew-hlang"
+          brew trust hlangdev/hlang
           brew audit --formula \
-            buntatoes/tap/h-lang \
-            buntatoes/tap/doom-h \
-            buntatoes/tap/hbench || true
-          brew install --verbose --build-from-source buntatoes/tap/h-lang
-          brew test --verbose buntatoes/tap/h-lang
+            hlangdev/hlang/h-lang \
+            hlangdev/hlang/doom-h \
+            hlangdev/hlang/hbench || true
+          brew install --verbose --build-from-source hlangdev/hlang/h-lang
+          brew test --verbose hlangdev/hlang/h-lang

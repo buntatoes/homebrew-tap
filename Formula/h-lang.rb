@@ -1,10 +1,10 @@
 class HLang < Formula
   desc "H programming language compiler, runtime, and toolchain"
-  homepage "https://github.com/buntatoes/h-lang"
-  url "https://github.com/buntatoes/h-lang/archive/refs/tags/v0.4.2.tar.gz"
-  sha256 "6bbbfdeeefe6eef34fbf1204a7a2473fb1b5b0ed304eba6c66e33ce6340277fb"
+  homepage "https://github.com/hlangdev/h-lang"
+  url "https://github.com/hlangdev/h-lang/archive/refs/tags/v0.5.0.tar.gz"
+  sha256 "9c253ab42eff156215054284ea7fb0687d24f7ed91cb450368710d663e02d7bb"
   license "Apache-2.0"
-  head "https://github.com/buntatoes/h-lang.git", branch: "main"
+  head "https://github.com/hlangdev/h-lang.git", branch: "main"
 
   depends_on "llvm"
 

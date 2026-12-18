@@ -4,14 +4,14 @@ class DoomH < Formula
   license "PolyForm-Noncommercial-1.0.0"
   head "https://github.com/buntatoes/doom-h.git", branch: "main"
 
-  depends_on "buntatoes/tap/h-lang" => :build
+  depends_on "hlangdev/hlang/h-lang" => :build
 
   on_linux do
     depends_on "gcc" => :build
   end
 
   resource "hllibs" do
-    url "https://github.com/buntatoes/hllibs.git", branch: "main"
+    url "https://github.com/hlangdev/hllibs.git", branch: "main"
   end
 
   def install
@@ -22,7 +22,7 @@ class DoomH < Formula
     rm "h.lock" if File.exist?("h.lock")
 
     mkdir_p "build"
-    h_lang = Formula["buntatoes/tap/h-lang"]
+    h_lang = Formula["hlangdev/hlang/h-lang"]
     system h_lang.opt_bin/"hlc", "build", "--offline", "-O2", "-I", "src", "-o", "build/doom-h"
 
     bin.install "build/doom-h"

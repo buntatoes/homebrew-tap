@@ -6,14 +6,14 @@ class Shade < Formula
   license "PolyForm-Noncommercial-1.0.0"
   head "https://github.com/buntatoes/shade.git", branch: "main"
 
-  depends_on "buntatoes/tap/h-lang" => :build
+  depends_on "hlangdev/hlang/h-lang" => :build
   depends_on "gcc" => :build
   depends_on "freetype"
   depends_on "libx11"
   depends_on :linux
 
   resource "hllibs" do
-    url "https://github.com/buntatoes/hllibs/archive/refs/tags/v0.4.2.tar.gz"
+    url "https://github.com/hlangdev/hllibs/archive/refs/tags/v0.4.2.tar.gz"
     sha256 "3f699c9f7bf8a0bd2901a75c5d501a137a69183aac341d652437eeb92e2edea2"
   end
 
@@ -27,7 +27,7 @@ class Shade < Formula
     rm "h.lock" if File.exist?("h.lock")
 
     mkdir_p "build"
-    h_lang = Formula["buntatoes/tap/h-lang"]
+    h_lang = Formula["hlangdev/hlang/h-lang"]
     system h_lang.opt_bin/"hlc", "build", "--offline", "-O2", "-o", "build/shade"
     bin.install "build/shade"
     (share/"applications").install "assets/shade.desktop"
