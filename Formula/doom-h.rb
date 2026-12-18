@@ -1,8 +1,8 @@
 class DoomH < Formula
   desc "Clean-room 2.5D WAD/BSP first-person engine written in H"
-  homepage "https://github.com/buntatoes/doom-h"
+  homepage "https://github.com/hlangdev/doom-h"
   license "PolyForm-Noncommercial-1.0.0"
-  head "https://github.com/buntatoes/doom-h.git", branch: "main"
+  head "https://github.com/hlangdev/doom-h.git", branch: "main"
 
   depends_on "hlangdev/hlang/h-lang" => :build
 
